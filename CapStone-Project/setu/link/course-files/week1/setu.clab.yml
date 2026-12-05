@@ -1,0 +1,31 @@
+# SETU KLH University | cumulative topology for Week 1
+name: setu-week01
+topology:
+  defaults:
+    kind: linux
+    image: setu-node:1.0
+  nodes:
+    EDGE-1:
+      sysctls:
+        net.ipv4.ip_forward: '1'
+    CORE-1:
+      sysctls:
+        net.ipv4.ip_forward: '1'
+    DIST-A:
+      sysctls:
+        net.ipv4.ip_forward: '1'
+    CLIENT-A: {}
+    DC-SERVER: {}
+  links:
+  - endpoints:
+    - EDGE-1:eth1
+    - CORE-1:eth1
+  - endpoints:
+    - CORE-1:eth2
+    - DIST-A:eth1
+  - endpoints:
+    - CORE-1:eth3
+    - DC-SERVER:eth1
+  - endpoints:
+    - DIST-A:eth2
+    - CLIENT-A:eth1

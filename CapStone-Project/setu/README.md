@@ -80,6 +80,3 @@ Note: `stack/measure/costcurve-raw.txt` is superseded by `stack/measure/costcurv
 - `link/verify/Start-W03Kea.ps1` is written, not yet tested end-to-end.
 - Chunked request body handling in `http_server.c` under ASan/UBSan is not covered (test sent chunked `POST`, received `405`).
 - DNS `TC=1` TCP fallback was tested only against `stack/tests/test_dns_fake.py`, not against a live BIND9 TCP response.
-
-<!-- disclose AI use here if the course requires -->
-Tools used: see course AI-use policy
